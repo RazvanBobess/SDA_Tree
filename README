@@ -1,0 +1,97 @@
+tstructs.h :
+        Am definit o structura de tip NODE care va reprezenta un nod din 
+    arborele de sufixe, care contine informatie despre caracterul din
+    fiecare nod, se verifica daca este nod de sfarsit si contine
+    legaturile pentru fiecare fiu
+        Am definit o structura de tip coada care va fi folosita pentru a afisa 
+    fiecare nod, pe nivel. Acesta contine fiecare element de tip arbore,
+    variabila prim care este folosit pentru a face parcurgerea din functie,
+    ultim care retine ultima pozitie din coada unde s-a retinut un nod si
+    size care retine dimensiunea cozii
+
+structs.c
+    TREE init_TREE() :
+        Se initializeaza un arbore, radacina nu contine nicio informatie
+        se aloca o zona de memorie pentru nodul radacina si se returneaza
+        adresa acestuia
+
+    COADA *init_COADA() :
+        Se initializeaza o coada, se aloca o zona de memorie pentru aceasta
+        se seteaza variabilele prim si ultim la NULL si size la 0
+        se returneaza adresa cozii
+
+    void Adauga_coada(COADA *queue, TREE tree) :
+        Se adauga un element de tip arbore in coada, se aloca o zona de memorie
+        pentru un element de tip coada, se seteaza informatia acestuia cu
+        arborele primit ca parametru, se seteaza urmatorul element la NULL
+        si se verifica daca coada este goala, daca este se seteaza primul
+        element la elementul adaugat, daca nu se seteaza ultimul element
+        la elementul adaugat si se seteaza ultimul element la elementul
+        adaugat
+
+    TREE Scoate_coada(COADA *queue) :
+        Se scoate un element de tip arbore din coada, se aloca o zona de memorie
+        pentru un element de tip arbore, se seteaza acesta la primul element
+        din coada, se seteaza primul element la urmatorul element din coada
+        si se returneaza elementul scos
+
+// Cerinta 1 :
+    TREE ADD_WORD(TREE tree, char *word) :
+        Se adauga un cuvant in arbore, se parcurge cuvantul si se adauga
+        fiecare caracter in arbore, daca caracterul nu exista in arbore
+        se adauga un nod nou, daca exista se trece la urmatorul nod
+        se seteaza nodul de sfarsit la ultimul caracter din cuvant
+        Sunt doua parcurgeri diferite pentru a adauga un cuvant in arbore :
+        - Daca arborele este gol, se adauga primul caracter in arbore si apoi
+        se adauga fiecare caracter pana la ultimul caracter, '$'
+        - Daca arborele nu este gol, se adauga fiecare caracter in arbore pana
+        la ultimul caracter, '$' si se verifica daca ultimul caracter, diferit de '$', din cuvant
+        se regaseste in arbore, in caz afirmativ, se aloca o zona de memorie pentru
+        un nod nou si se adauga in arbore
+    
+    void drawTreeHelper(TREE tree, FILE* stream) :
+        Functie auxiliara ajutatoare pentru a afisa arborele de sufixe
+        Aceasta functie se gaseste pe Moodle, pe forum la tema 2
+
+    void drawTree(TREE tree, FILE* stream) :
+        Functie care apeleaza functia auxiliara drawTreeHelper pentru a afisa
+        arborele de sufixe, sub forma unei imagini
+
+// Cerinta 2 :
+    void Verificare_Nod_Frunza(TREE tree, int *nr) :
+        Functie care verifica daca un nod este frunza, daca este frunza
+        se incrementeaza variabila nr
+    
+    void Numar_Sufixe_Ordin_K(TREE tree, int *nr, int k, int *count) :
+        Functie care numara sufixele de ordin k, se verifica daca nodul
+        este frunza si daca este de ordin k, daca este se incrementeaza
+        variabila count
+
+    void Numar_Maxim_Descendenti(TREE tree, int *max)  :
+        Functie care numara numarul maxim de descendenti, se verifica
+        daca arborele este gol, daca este se returneaza 0, daca nu
+        se parcurge arborele si se verifica numarul de descendenti
+        pentru fiecare nod, daca numarul de descendenti este mai mare
+        decat maximul se seteaza maximul la numarul de descendenti
+
+// Cerinta 3 :
+    int Gasire_Sufix_Arbore(TREE tree, char *suffix) :
+        Functie care verifica daca un sufix se regaseste in arbore, se
+        parcurge sufixul si se verifica daca fiecare caracter se regaseste
+        in arbore, daca nu se regaseste se returneaza 0, daca se regaseste
+        se returneaza 1
+
+    void freeTREE(TREE tree) :
+        Functie care elibereaza memoria alocata pentru arbore, se parcurge
+        arborele si se elibereaza memoria alocata pentru fiecare nod
+
+    void BFS(TREE tree, FILE *out) :
+        Functie care parcurge arborele in latime, se adauga radacina in coada
+        si se parcurge arborele pana cand coada este goala, se scoate un
+        element din coada si se adauga fiecare fiu in coada
+
+main.c :
+    Se citeste numarul de operatii, se aloca memorie pentru arbore,
+    se citeste fiecare operatie si se apeleaza functia
+    corespunzatoare fiecarei operatii, la final se elibereaza memoria
+    alocata pentru arbore, se apeleaza functia de afisare a arborelui
